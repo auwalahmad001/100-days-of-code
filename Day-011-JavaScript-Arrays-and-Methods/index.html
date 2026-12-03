@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlmaSoft — Searchable Product List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans p-6">
+  <div class="max-w-4xl mx-auto">
+    <header class="mb-6">
+      <h1 class="text-2xl font-bold">AlmaSoft Product Catalog</h1>
+      <p class="text-slate-600 text-sm mt-1">Search by keyword or filter by category using JavaScript array methods.</p>
+    </header>
+
+    <!-- Search & Category Controls -->
+    <section class="bg-white p-4 rounded-xl border border-slate-200 mb-6 flex flex-col sm:flex-row gap-3">
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Search products (e.g., SSD, router, print)..."
+        class="flex-1 px-3.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+      >
+      <select
+        id="category-select"
+        class="px-3.5 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+      >
+        <option value="all">All Categories</option>
+        <option value="hardware">Hardware</option>
+        <option value="networking">Networking</option>
+        <option value="ict">ICT &amp; Print</option>
+      </select>
+    </section>
+
+    <!-- Summary Bar -->
+    <div id="summary" class="text-sm text-slate-600 mb-4"></div>
+
+    <!-- Product Cards Container -->
+    <main id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
