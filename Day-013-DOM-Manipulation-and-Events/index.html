@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlmaSoft — Interactive Task List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .done-text {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans p-6">
+  <div class="max-w-xl mx-auto bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+    <header class="mb-5">
+      <h1 class="text-2xl font-bold">AlmaSoft Task List</h1>
+      <p class="text-sm text-slate-600 mt-1">Add tasks, check them off when done, or delete tasks you no longer need.</p>
+    </header>
+
+    <!-- Add Task Form -->
+    <form id="task-form" class="flex gap-2 mb-5">
+      <input
+        id="task-input"
+        type="text"
+        placeholder="Enter a task (e.g., Test router firmware)..."
+        class="flex-1 px-3.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+      >
+      <button
+        type="submit"
+        class="bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-700 cursor-pointer"
+      >
+        Add
+      </button>
+    </form>
+
+    <!-- Task Counter -->
+    <p id="task-count" class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">
+      0 tasks remaining
+    </p>
+
+    <!-- Task List Container -->
+    <ul id="task-list" class="space-y-2.5"></ul>
+  </div>
+
+  <script src="tasks.js"></script>
+</body>
+</html>
