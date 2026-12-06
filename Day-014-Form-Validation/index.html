@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlmaSoft — Account Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans p-6">
+  <main class="max-w-md mx-auto bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+    <header class="mb-6">
+      <h1 class="text-2xl font-bold">Create AlmaSoft Account</h1>
+      <p class="text-sm text-slate-600 mt-1">Fill out your details below. Helpful hints appear if any field needs attention.</p>
+    </header>
+
+    <!-- novalidate lets JavaScript show custom, friendly messages cleanly -->
+    <form id="register-form" novalidate class="space-y-4">
+      <!-- Full Name -->
+      <div>
+        <label for="full-name" class="block text-sm font-semibold mb-1">Full Name</label>
+        <input
+          id="full-name"
+          name="fullName"
+          type="text"
+          placeholder="e.g., Auwal Ahmad"
+          class="w-full px-3.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+        >
+        <p id="name-error" class="text-xs text-rose-600 mt-1 hidden"></p>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-sm font-semibold mb-1">Email Address</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="you@almasoft.ng"
+          class="w-full px-3.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+        >
+        <p id="email-error" class="text-xs text-rose-600 mt-1 hidden"></p>
+      </div>
+
+      <!-- Phone (Nigerian format example) -->
+      <div>
+        <label for="phone" class="block text-sm font-semibold mb-1">Phone Number</label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          placeholder="08012345678"
+          class="w-full px-3.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+        >
+        <p id="phone-error" class="text-xs text-rose-600 mt-1 hidden"></p>
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-sm font-semibold mb-1">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="At least 6 characters"
+          class="w-full px-3.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+        >
+        <p id="password-error" class="text-xs text-rose-600 mt-1 hidden"></p>
+      </div>
+
+      <!-- Confirm Password -->
+      <div>
+        <label for="confirm-password" class="block text-sm font-semibold mb-1">Confirm Password</label>
+        <input
+          id="confirm-password"
+          name="confirmPassword"
+          type="password"
+          placeholder="Re-enter your password"
+          class="w-full px-3.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+        >
+        <p id="confirm-error" class="text-xs text-rose-600 mt-1 hidden"></p>
+      </div>
+
+      <!-- Terms Checkbox -->
+      <div>
+        <label class="flex items-start gap-2 text-sm text-slate-700 cursor-pointer">
+          <input id="terms" name="terms" type="checkbox" class="mt-1 w-4 h-4">
+          <span>I agree to the AlmaSoft terms and privacy guidelines.</span>
+        </label>
+        <p id="terms-error" class="text-xs text-rose-600 mt-1 hidden"></p>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-blue-600 text-white font-semibold py-2.5 rounded-lg hover:bg-blue-700 cursor-pointer"
+      >
+        Register
+      </button>
+    </form>
+
+    <!-- Success Box -->
+    <div id="success-box" class="hidden mt-5 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
+      <strong>Registration complete!</strong> Welcome to AlmaSoft, <span id="registered-name" class="font-semibold"></span>.
+    </div>
+  </main>
+
+  <script src="form.js"></script>
+</body>
+</html>
