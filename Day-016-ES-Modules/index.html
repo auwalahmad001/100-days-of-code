@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlmaSoft — Service Quote Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans p-6">
+  <main class="max-w-lg mx-auto bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+    <h1 class="text-2xl font-bold">AlmaSoft Service Quote</h1>
+    <p class="text-sm text-slate-600 mt-1 mb-5">Clean modular JavaScript demo using ES module <code>import</code> and <code>export</code>.</p>
+
+    <form id="quote-form" class="space-y-4">
+      <div>
+        <label for="service-name" class="block text-sm font-semibold mb-1">Service or Item</label>
+        <input
+          id="service-name"
+          type="text"
+          value="Laptop OS & Tune-Up"
+          class="w-full px-3.5 py-2 border border-slate-300 rounded-lg"
+        >
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="unit-price" class="block text-sm font-semibold mb-1">Base Price (₦)</label>
+          <input
+            id="unit-price"
+            type="number"
+            min="0"
+            value="15000"
+            class="w-full px-3.5 py-2 border border-slate-300 rounded-lg"
+          >
+        </div>
+
+        <div>
+          <label for="quantity" class="block text-sm font-semibold mb-1">Quantity</label>
+          <input
+            id="quantity"
+            type="number"
+            min="1"
+            value="2"
+            class="w-full px-3.5 py-2 border border-slate-300 rounded-lg"
+          >
+        </div>
+      </div>
+
+      <div>
+        <label for="discount-rate" class="block text-sm font-semibold mb-1">Discount (%)</label>
+        <input
+          id="discount-rate"
+          type="number"
+          min="0"
+          max="100"
+          value="10"
+          class="w-full px-3.5 py-2 border border-slate-300 rounded-lg"
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-blue-600 text-white font-semibold py-2.5 rounded-lg hover:bg-blue-700 cursor-pointer"
+      >
+        Calculate Quote
+      </button>
+    </form>
+
+    <section id="result-box" class="mt-5 p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm space-y-1"></section>
+  </main>
+
+  <!-- type="module" enables import/export in the browser -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
