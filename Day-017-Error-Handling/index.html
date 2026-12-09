@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlmaSoft — Safe Repair Quote Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans p-6">
+  <main class="max-w-lg mx-auto bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+    <h1 class="text-2xl font-bold">AlmaSoft Repair &amp; ICT Quote</h1>
+    <p class="text-sm text-slate-600 mt-1 mb-5">
+      Includes defensive input checks, <code>try / catch</code> error handling, and saved last quote recovery.
+    </p>
+
+    <form id="quote-form" novalidate class="space-y-4">
+      <div>
+        <label for="service-name" class="block text-sm font-semibold mb-1">Service or Device Issue</label>
+        <input
+          id="service-name"
+          type="text"
+          placeholder="e.g., Laptop Screen & Keyboard Check"
+          class="w-full px-3.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+        >
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="unit-price" class="block text-sm font-semibold mb-1">Base Price (₦)</label>
+          <input
+            id="unit-price"
+            type="number"
+            step="any"
+            placeholder="e.g., 15000"
+            class="w-full px-3.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+          >
+        </div>
+
+        <div>
+          <label for="quantity" class="block text-sm font-semibold mb-1">Quantity</label>
+          <input
+            id="quantity"
+            type="number"
+            step="1"
+            placeholder="e.g., 1"
+            class="w-full px-3.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+          >
+        </div>
+      </div>
+
+      <div>
+        <label for="discount-rate" class="block text-sm font-semibold mb-1">Discount (%)</label>
+        <input
+          id="discount-rate"
+          type="number"
+          step="any"
+          placeholder="0 to 100"
+          class="w-full px-3.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-blue-600 text-white font-semibold py-2.5 rounded-lg hover:bg-blue-700 cursor-pointer"
+      >
+        Calculate &amp; Save Quote
+      </button>
+    </form>
+
+    <!-- Friendly Error Box -->
+    <div
+      id="error-box"
+      role="alert"
+      class="hidden mt-4 p-3.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium"
+    ></div>
+
+    <!-- Valid Quote Output Box -->
+    <section
+      id="result-box"
+      class="hidden mt-4 p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm space-y-1"
+    ></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
