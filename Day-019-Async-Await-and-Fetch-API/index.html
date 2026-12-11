@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlmaSoft — Public API Directory (async/await)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans p-6">
+  <main class="max-w-3xl mx-auto bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+      <div>
+        <h1 class="text-2xl font-bold">AlmaSoft Partner Directory</h1>
+        <p class="text-sm text-slate-600 mt-1">
+          Fetching public sample data with <code>async</code>, <code>await</code>, and <code>fetch()</code>.
+        </p>
+      </div>
+      <button
+        id="reload-btn"
+        type="button"
+        class="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 cursor-pointer self-start sm:self-auto"
+      >
+        Reload Data
+      </button>
+    </div>
+
+    <!-- 1. LOADING STATE -->
+    <div
+      id="loading-state"
+      class="hidden p-4 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 text-sm font-medium"
+    >
+      Loading partner directory from public API...
+    </div>
+
+    <!-- 2. ERROR STATE -->
+    <div
+      id="error-state"
+      role="alert"
+      class="hidden p-4 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-sm space-y-2"
+    >
+      <p class="font-semibold">Could not load data</p>
+      <p id="error-message"></p>
+    </div>
+
+    <!-- 3. SUCCESS STATE -->
+    <section
+      id="success-state"
+      class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4"
+    ></section>
+  </main>
+
+  <script src="api-demo.js"></script>
+</body>
+</html>
