@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlmaSoft — REST &amp; Network Inspector Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans p-6">
+  <main class="max-w-3xl mx-auto bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
+    <header>
+      <h1 class="text-2xl font-bold">AlmaSoft ICT Notices (REST Demo)</h1>
+      <p class="text-sm text-slate-600 mt-1">
+        Send <code>GET</code> and <code>POST</code> requests with JSON, then open DevTools (<strong>F12</strong> &rarr; <strong>Network</strong>) to inspect them.
+      </p>
+    </header>
+
+    <!-- POST Form: Create a new notice via REST POST -->
+    <form id="notice-form" class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-3">
+      <h2 class="text-sm font-bold uppercase tracking-wide text-slate-700">Create Notice (POST /posts)</h2>
+      <input
+        id="notice-title"
+        type="text"
+        placeholder="Title (e.g., Fiber Router Stock Arrived)"
+        class="w-full px-3.5 py-2 border border-slate-300 rounded-lg bg-white text-sm"
+      >
+      <textarea
+        id="notice-body"
+        rows="2"
+        placeholder="Details (e.g., Dual-band units available at ₦34,000 in Kaduna)"
+        class="w-full px-3.5 py-2 border border-slate-300 rounded-lg bg-white text-sm"
+      ></textarea>
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="submit"
+          class="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 cursor-pointer"
+        >
+          Send POST Request
+        </button>
+        <button
+          id="refresh-btn"
+          type="button"
+          class="px-4 py-2 bg-slate-200 text-slate-800 text-sm font-semibold rounded-lg hover:bg-slate-300 cursor-pointer"
+        >
+          Refresh GET List
+        </button>
+      </div>
+    </form>
+
+    <!-- Status / Error / Request Inspector Summary -->
+    <div id="status-banner" class="hidden p-3.5 rounded-lg text-sm font-medium"></div>
+
+    <!-- Last Request & Response JSON Preview -->
+    <section class="p-4 rounded-lg bg-slate-900 text-slate-100 text-xs overflow-x-auto">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-semibold uppercase tracking-wide text-emerald-400">Latest HTTP / JSON Exchange</span>
+        <span id="http-meta" class="text-slate-400">Waiting...</span>
+      </div>
+      <pre id="json-preview" class="font-mono whitespace-pre-wrap">{}</pre>
+    </section>
+
+    <!-- Notices List -->
+    <section id="notices-list" class="space-y-3"></section>
+  </main>
+
+  <script src="network-demo.js"></script>
+</body>
+</html>
