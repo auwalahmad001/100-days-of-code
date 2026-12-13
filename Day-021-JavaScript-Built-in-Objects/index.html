@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlmaSoft — Expense Summary (Map, Set &amp; Date)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans p-6">
+  <main class="max-w-3xl mx-auto bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
+    <header>
+      <h1 class="text-2xl font-bold">AlmaSoft Expense Summary</h1>
+      <p class="text-sm text-slate-600 mt-1">
+        Grouping spending with <code>Map</code>, tracking unique tags/months with <code>Set</code>, and formatting with <code>Date</code> and <code>Math</code>.
+      </p>
+    </header>
+
+    <!-- Add Expense Form -->
+    <form id="expense-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-lg bg-slate-50 border border-slate-200">
+      <input
+        id="expense-title"
+        type="text"
+        placeholder="Item (e.g., Toner refill)"
+        class="sm:col-span-2 px-3 py-2 border border-slate-300 rounded-lg bg-white text-sm"
+      >
+      <input
+        id="expense-amount"
+        type="number"
+        step="any"
+        placeholder="Amount (₦)"
+        class="px-3 py-2 border border-slate-300 rounded-lg bg-white text-sm"
+      >
+      <select
+        id="expense-category"
+        class="px-3 py-2 border border-slate-300 rounded-lg bg-white text-sm"
+      >
+        <option value="Hardware">Hardware</option>
+        <option value="Networking">Networking</option>
+        <option value="Print & ICT">Print &amp; ICT</option>
+        <option value="Transport">Transport</option>
+      </select>
+      <input
+        id="expense-date"
+        type="date"
+        class="sm:col-span-2 px-3 py-2 border border-slate-300 rounded-lg bg-white text-sm"
+      >
+      <button
+        type="submit"
+        class="sm:col-span-2 bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 text-sm cursor-pointer"
+      >
+        Add Expense
+      </button>
+    </form>
+
+    <!-- High-Level Math & Set Metrics -->
+    <section id="kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"></section>
+
+    <!-- Category Totals from Map -->
+    <section>
+      <h2 class="text-sm font-bold uppercase tracking-wide text-slate-600 mb-2">Totals by Category (Map)</h2>
+      <div id="category-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm"></div>
+    </section>
+
+    <!-- Expense Entries with Formatted Dates -->
+    <section>
+      <h2 class="text-sm font-bold uppercase tracking-wide text-slate-600 mb-2">Recorded Expenses</h2>
+      <ul id="expense-list" class="divide-y divide-slate-200 border border-slate-200 rounded-lg"></ul>
+    </section>
+  </main>
+
+  <script src="expenses.js"></script>
+</body>
+  </html>
