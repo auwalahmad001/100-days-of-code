@@ -1,0 +1,59 @@
+# AlmaSoft JavaScript & Expense Tracker Progress Log
+
+A summary of the JavaScript architecture practice, mini demos, and **AlmaSoft Expense Tracker v2** built and hardened for **AlmaSoft** (software, device repair, networking, and ICT printing in Nigeria, using Naira `₦`).
+
+---
+
+## 1. Architecture & Clean Code Foundations
+
+- **ES Modules (`import` / `export`):** Split the AlmaSoft Service Quote app into `js/formatters.js`, `js/pricing.js`, and `js/main.js` using `<script type="module">`, separating calculation logic from DOM manipulation.
+- **Defensive Checks & Error Handling:** Added DOM element guards, strict input validation (`Number.isNaN`, `Number.isFinite`, `Number.isInteger`, empty-string checks), `try / catch` around quote logic and `localStorage`, and user-friendly error banners.
+- **Async JavaScript & The Event Loop:** Converted a 3-step nested callback chain into a flat Promise chain (`.then()` / `.catch()` / `.finally()`) and documented the execution order: synchronous call stack → Promise microtasks → `setTimeout` macrotasks.
+- **Node.js vs. Browser Environments:** Documented when to run files via `node filename.js` (pure JS exercises) versus via `index.html` in the browser (DOM / `localStorage` apps).
+
+---
+
+## 2. APIs, DevTools & JavaScript Built-Ins
+
+- **`async` / `await` & `fetch()`:** Built a Partner Directory fetching public JSON data with explicit **loading**, **error** (checking `response.ok`), and **success** UI states.
+- **HTTP, JSON, REST & Network Inspection:** Built an AlmaSoft ICT Notices demo sending `GET` and `POST` requests with `Content-Type: application/json`, plus a live JSON exchange viewer inspected through DevTools (**F12 → Network → Fetch/XHR**).
+- **`Map`, `Set`, `Math`, and `Date`:** Built an expense summary grouping Naira (`₦`) totals by category in a `Map`, tracking unique categories and active months in a `Set`, and formatting dates and currency cleanly.
+- **OOP, Prototypes & Composition:** Modeled an AlmaSoft inventory using `InventoryItem`, `StockLedger`, and `InventoryManager` (composition / "has-a"), confirming that class methods live on `.prototype`.
+- **Functional Patterns & Immutability:** Refactored catalog array operations (add, remove, update, sort) into pure, non-mutating transformations using spread (`...`), `.filter()`, `.map()`, and shallow copies (`[...items].sort()`).
+
+---
+
+## 3. AlmaSoft Expense Tracker (Plan → Build → Harden)
+
+### Planning & Version Control
+- Defined core features, explicit UI states, and a JSON-safe data model before coding.
+- Practiced Git workflows (`git status`, `git add`, `git commit`, `git push`).
+
+### v1 Implementation (CRUD & Categories)
+- Implemented **add**, **edit**, and **delete** in a single form using `editingId`.
+- Added immutable array updates, category dropdown filtering, clickable category summary cards, and `Map` / `Set` analytics.
+
+### v2 Upgrades (`localStorage`, Validation & Filters)
+- Added versioned persistence (`almasoft_expenses_v2`) with corruption recovery, **JSON export/import**, and **Clear All** confirmation.
+- Implemented field-level validation with `aria-invalid` and inline error messages.
+- Added multi-facet filtering (**search**, **category**, **month**) with one-click reset.
+- Built mobile-first responsive layouts using Tailwind CSS.
+
+### Bug Fixes & Edge-Case Hardening
+- Fixed UTC vs. local date drift with `getLocalTodayIso()`.
+- Replaced unsafe `innerHTML` string interpolation of user text with DOM nodes to prevent broken markup and HTML injection.
+- Verified an 8-case edge-case test matrix (empty titles, invalid/decimal Naira values, future dates, corrupted storage, partial bad imports, deleting while editing, empty filter results, and special characters).
+- Documented pushing v2 to GitHub directly to `main` or via a feature branch and pull request.
+
+---
+
+## Running Locally
+
+ES module projects require a local HTTP server rather than opening `index.html` over `file://`:
+
+```bash
+# Using Node (npx)
+npx serve .
+
+# Or using Python
+python -m http.server 8080
