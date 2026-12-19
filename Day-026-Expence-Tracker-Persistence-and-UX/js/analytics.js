@@ -1,5 +1,12 @@
 import { CATEGORIES } from "./storage.js";
 
+export function getLocalTodayIso(now = new Date()) {
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 export function formatNaira(amount) {
   const num = Number(amount);
   if (!Number.isFinite(num)) return "₦0";
@@ -7,8 +14,18 @@ export function formatNaira(amount) {
 }
 
 export function formatDisplayDate(isoDate) {
-  const parsed = new Date(`${isoDate}T00:00:00`);
-  if (Number.isNaN(parsed.getTime())) return "Invalid date";
+  if (typeof isoDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
+    return "Invalid date";
+  }
+  const [year, month, day] = isoDate.split("-").map(Number);
+  const parsed = new Date(year, month - 1, day);
+  if (
+    parsed.getFullYear() !== year ||
+    parsed.getMonth() !== month - 1 ||
+    parsed.getDate() !== day
+  ) {
+    return "Invalid date";
+  }
   return parsed.toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
@@ -17,9 +34,9 @@ export function formatDisplayDate(isoDate) {
 }
 
 export function getMonthKey(isoDate) {
-  return typeof isoDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(isoDate)
-    ? isoDate.slice(0, 7)
-    : "unknown";
+  return formatDisplayDate(isoDate) === "Invalid date"
+    ? "unknown"
+    : isoDate.slice(0, 7);
 }
 
 export function getAvailableMonths(expenses) {
@@ -32,14 +49,18 @@ export function getAvailableMonths(expenses) {
 }
 
 export function filterExpenses(expenses, filters) {
-  const query = String(filters.search || "").trim().toLowerCase();
+  const query = String(filters?.search || "").trim().toLowerCase();
 
   return expenses.filter((item) => {
     const matchesCategory =
-      !filters.category || filters.category === "ALL" || item.category === filters.category;
+      !filters?.category ||
+      filters.category === "ALL" ||
+      item.category === filters.category;
 
     const matchesMonth =
-      !filters.month || filters.month === "ALL" || getMonthKey(item.date) === filters.month;
+      !filters?.month ||
+      filters.month === "ALL" ||
+      getMonthKey(item.date) === filters.month;
 
     const matchesSearch =
       query === "" ||
@@ -72,10 +93,14 @@ export function summarizeExpenses(expenses) {
     const monthKey = getMonthKey(item.date);
     if (monthKey !== "unknown") activeMonths.add(monthKey);
 
-    categoryTotals.set(item.category, (categoryTotals.get(item.category) || 0) + amount);
+    categoryTotals.set(
+      item.category,
+      (categoryTotals.get(item.category) || 0) + amount
+    );
   }
 
-  const avgExpense = expenses.length > 0 ? Math.round(totalSpend / expenses.length) : 0;
+  const avgExpense =
+    expenses.length > 0 ? Math.round(totalSpend / expenses.length) : 0;
 
   return {
     totalSpend,
