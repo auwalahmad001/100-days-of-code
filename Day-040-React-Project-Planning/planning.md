@@ -1,0 +1,12 @@
+/                         → PortalHomePage (Public landing / branch switcher)
+/login                    → LoginPage (Demo role sign-in for Admin / Staff)
+/app                      → WorkspaceLayout (Auth guard + Sidebar + Topbar + <Outlet />)
+  ├── index               → OverviewPage (/app)
+  ├── expenses            → ExpensesPage (/app/expenses)
+  │   └── :expenseId      → ExpenseDetailDrawer / Edit view
+  ├── inventory           → InventoryPage (/app/inventory)
+  ├── quotes              → QuotesPage (/app/quotes)
+  │   └── new             → NewQuotePage (/app/quotes/new)
+  ├── partners            → PartnerDirectoryPage (/app/partners — API fetch demo)
+  └── settings            → SettingsPage (/app/settings — Theme, backup/export, Admin-only)
+*                         → NotFoundPage (404 fallback with link back to /app)
